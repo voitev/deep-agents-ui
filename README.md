@@ -38,7 +38,7 @@ frontend/backend boundary.
 
 ## Prerequisites
 
-- Node.js 20
+- Node.js 24
 - pnpm
 - An OpenRouter API key for the bundled demo backend
 - Optional: a LangSmith API key

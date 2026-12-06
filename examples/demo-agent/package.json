@@ -2,6 +2,9 @@
   "name": "demo-agent",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=24"
+  },
   "type": "module",
   "scripts": {
     "dev": "langgraphjs dev --no-browser",
@@ -18,7 +21,7 @@
   },
   "devDependencies": {
     "@langchain/langgraph-cli": "^1.8.0",
-    "@types/node": "^20",
+    "@types/node": "^24",
     "typescript": "^5.9.3"
   }
 }

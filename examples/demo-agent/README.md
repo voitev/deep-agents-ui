@@ -14,7 +14,7 @@ models, or use external storage.
 
 ## Prerequisites
 
-- Node.js 20
+- Node.js 24
 - pnpm
 - An OpenRouter API key
 

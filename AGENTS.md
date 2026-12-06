@@ -12,7 +12,7 @@
 
 ## Commands
 
-Use pnpm. Node 20 is expected (`.nvmrc` and CI).
+Use pnpm. Node 24 is expected (`.nvmrc` and CI).
 
 ```bash
 pnpm install

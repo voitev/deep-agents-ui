@@ -4,7 +4,7 @@ This guide starts the frontend and the bundled demo backend from a clean checkou
 
 ## Prerequisites
 
-- Node.js 20 (see `.nvmrc`)
+- Node.js 24 (see `.nvmrc`)
 - pnpm
 - An OpenRouter API key
 - Optional: a LangSmith API key for deployed LangGraph applications
@@ -129,7 +129,7 @@ fail with "command not found".
 
 ### Node version
 
-Use Node.js 20. Other versions may work, but Node 20 is what CI and `.nvmrc` use.
+Use Node.js 24. Other versions may work, but Node 24 is what CI and `.nvmrc` use.
 
 ## Next steps
 
