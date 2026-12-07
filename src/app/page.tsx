@@ -102,6 +102,10 @@ function HomePageInner({
   }, [client, config.assistantId]);
 
   useEffect(() => {
+    // `fetchAssistant` flips loading state before awaiting, which makes this
+    // effect effectively set state synchronously. Follow-up (issue #10): move
+    // the assistant fetch to SWR (as `useThreads` does) and drop this disable.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchAssistant();
   }, [fetchAssistant]);
 
@@ -244,6 +248,10 @@ function HomePageContent() {
   useEffect(() => {
     const savedConfig = getConfig();
     if (savedConfig) {
+      // One-time read of localStorage after mount: config cannot be read during
+      // render without breaking hydration, so this intentionally sets state in
+      // an effect.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setConfig(savedConfig);
       if (!assistantId) {
         setAssistantId(savedConfig.assistantId);

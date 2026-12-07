@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -25,7 +25,18 @@ interface ConfigDialogProps {
   initialConfig?: StandaloneConfig;
 }
 
-export function ConfigDialog({
+export function ConfigDialog(props: ConfigDialogProps) {
+  // Remount the form whenever the dialog opens so its state is initialized from
+  // the latest config instead of being reset inside an effect.
+  return (
+    <ConfigDialogForm
+      key={props.open ? "open" : "closed"}
+      {...props}
+    />
+  );
+}
+
+function ConfigDialogForm({
   open,
   onOpenChange,
   onSave,
@@ -40,16 +51,6 @@ export function ConfigDialog({
     initial?.langsmithApiKey || ""
   );
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const current = initialConfig ?? getDefaultConfig();
-    setDeploymentUrl(current?.deploymentUrl ?? "");
-    setAssistantId(current?.assistantId ?? "");
-    setLangsmithApiKey(current?.langsmithApiKey ?? "");
-    setError(null);
-  }, [open, initialConfig]);
 
   const handleSave = () => {
     const nextDeploymentUrl = deploymentUrl.trim();

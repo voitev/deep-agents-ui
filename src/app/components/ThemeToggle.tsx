@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
@@ -8,14 +7,9 @@ import { Button } from "@/components/ui/button";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
-  // Avoid hydration mismatch: theme is unknown until after mount.
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const isDark = mounted && resolvedTheme === "dark";
+  // `resolvedTheme` is undefined until next-themes resolves it on the client, so
+  // the first client render matches the server render (no hydration mismatch).
+  const isDark = resolvedTheme === "dark";
   const label = isDark ? "Switch to light theme" : "Switch to dark theme";
 
   return (
